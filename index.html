@@ -32,7 +32,7 @@ h2 { color: #38bdf8; }
     padding: 20px;
     border-radius: 8px;
     margin: 25px 0;
-    font-size: 21px;
+    font-size: 22px;
     overflow-wrap: anywhere;
 }
 button {
@@ -52,85 +52,64 @@ button:hover { background: #0284c7; }
 
 <div class="container">
     <h2>Random Name Generator</h2>
-    <p>Generate unique random names!</p>
+    <p>Generate short random names!</p>
 
-    <div id="result">click_generate_to_start</div>
+    <div id="result">gen_name_now</div>
 
     <button onclick="generate()">Generate</button>
     <button onclick="copyName()">Copy</button>
 </div>
 
 <script>
-
 const words1 = [
-"blue","red","green","black","white","gold","silver",
-"dark","light","bright","silent","rapid","smart","super",
-"mega","ultra","hyper","crazy","wild","cool","epic",
-"mighty","frozen","electric","cosmic","solar","lunar",
-"shadow","mystic","ancient","royal","secret","hidden",
-"atomic","cyber","digital","neon","toxic","crystal",
-"stormy","fiery","icy","swift","turbo","alpha","omega",
-"prime","legendary","infinite","eternal","quantum",
-"phantom","pixel","stellar","thunder","iron","silver",
-"golden","arctic","tropical","rapid","fearless","bold",
-"brave","clever","savage","flying","glowing","cosmic",
-"nuclear","futuristic","magnetic","mysterious","powerful",
-"supreme","random","lucky","crazy","massive","tiny"
+"neo","max","zen","sky","ice","red","blu","sun",
+"fox","ace","arc","ash","eco","hex","lux","orb",
+"vex","rex","ony","sol","ray","cyb","ion","zen",
+"ant","ape","oak","elm","ivy","rio","kai","leo",
+"ari","jax","ziv","nyx","avi","dex","tek","bit",
+"cyx","nov","alt","axl","pix","jet","fin","koa",
+"zen","vyn","ryn","ron","tor","val","xen","zar",
+"mir","zor","lum","aer","aur","eon","eve","ori"
 ];
 
 const words2 = [
-"tiger","dragon","wolf","eagle","panda","ninja",
-"robot","ghost","lion","fox","hawk","falcon",
-"shark","whale","cobra","viper","phoenix","raven",
-"panther","leopard","bear","rabbit","monkey","gorilla",
-"falcon","dolphin","penguin","turtle","scorpion",
-"spider","crab","octopus","dinosaur","unicorn","griffin",
-"knight","warrior","king","queen","hunter","ranger",
-"wizard","mage","pirate","captain","soldier","samurai",
-"assassin","guardian","champion","legend","master",
-"pilot","explorer","traveler","inventor","hacker",
-"coder","builder","creator","artist","genius",
-"alien","cyborg","monster","phantom","shadow",
-"viking","gladiator","commander","sentinel","rebel",
-"nomad","machine","android","astronaut","detective"
+"cat","dog","fox","owl","bat","bee","ant","rat",
+"ape","elk","ram","yak","cub","kit","hen","pig",
+"cod","jay","emu","gnu","ibis","wolf","hawk","lion",
+"lynx","bear","crow","crab","frog","mole","toad",
+"orca","puma","deer","hare","kiwi","dove","swan",
+"tuna","moth","slug","wasp","boar","seal","koala",
+"nix","bot","cyb","droid","nob","rex","vex","zen"
 ];
 
 const words3 = [
-"rocket","storm","pixel","fire","cloud","byte","star",
-"shadow","strike","blast","force","power","light",
-"night","moon","sun","sky","thunder","lightning",
-"flash","spark","flame","frost","ice","wind","wave",
-"ocean","river","mountain","forest","desert","galaxy",
-"universe","planet","comet","meteor","nebula","orbit",
-"matrix","system","network","server","code","script",
-"engine","machine","core","chip","circuit","logic",
-"nexus","fusion","quantum","energy","signal","pulse",
-"echo","vision","dream","quest","mission","adventure",
-"battle","arena","kingdom","empire","fortress","castle",
-"tower","lab","factory","station","基地","zone",
-"world","realm","dimension","portal","horizon",
-"velocity","gravity","chaos","legend","destiny",
-"odyssey","miracle","infinity","revolution","project",
-"protocol","operation","element","crystal","comet",
-"tornado","avalanche","volcano","tsunami","vortex"
+"bit","byte","app","web","net","hub","lab","box",
+"dev","sys","os","ram","cpu","gpu","ai","api",
+"arc","core","code","data","node","link","sync",
+"loop","hack","ping","port","chip","disk","grid",
+"flux","fire","ice","sky","sun","moon","star",
+"nova","zen","void","wave","wind","mist","fog",
+"rock","iron","gold","ore","gem","ash","ray",
+"jet","orb","ion","hex","key","map","run",
+"zap","zip","pop","vim","win","mac","log",
+"zen","max","pro","neo","ace","xen","nex"
 ];
 
-function pick(array) {
-    return array[Math.floor(Math.random() * array.length)];
+function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
 }
 
 function generate() {
-    const name = `${pick(words1)}_${pick(words2)}_${pick(words3)}`;
-    document.getElementById("result").textContent = name;
+    document.getElementById("result").textContent =
+        `${pick(words1)}_${pick(words2)}_${pick(words3)}`;
 }
 
 function copyName() {
-    const name = document.getElementById("result").textContent;
-    navigator.clipboard.writeText(name)
-        .then(() => alert("Name copied!"))
-        .catch(() => alert("Could not copy name."));
+    navigator.clipboard.writeText(
+        document.getElementById("result").textContent
+    ).then(() => alert("Copied!"))
+     .catch(() => alert("Copy failed."));
 }
-
 </script>
 </body>
 </html>
